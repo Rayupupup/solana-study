@@ -1,0 +1,15 @@
+{
+  "name": "pxsol-ss",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "query_transaction": "ts-node --esm query_transaction.ts"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.95.3"
+  }
+}
