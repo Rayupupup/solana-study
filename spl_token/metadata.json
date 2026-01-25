@@ -1,0 +1,15 @@
+{
+  "name": "老登币",
+  "symbol": "OLD",
+  "description": "不涨到让你们喊“爷青回”，老子直播吃翔。",
+  "image": "你的 Logo 图片的 URL 地址",
+  "attributes": [],
+  "properties": {
+    "files": [
+      {
+        "uri": "你的 Logo 图片的 URL 地址",
+        "type": "image/png"
+      }
+    ]
+  }
+}

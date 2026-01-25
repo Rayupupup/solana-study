@@ -1,0 +1,8 @@
+pxsol-ss/target
+pxsol-ss/target/**
+pxsol-thaibaht/target
+pxsol-thaibaht/target/**
+pxsol-ss/test/ts/node_modules
+pxsol-ss/test/ts/node_modules/**
+spl_token/node_modules
+spl_token/node_modules/**
