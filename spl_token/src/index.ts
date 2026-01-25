@@ -9,6 +9,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 
+// --- 新增：导入 Metaplex 相关库 ---
+import { createUmi } from "@metaplex-foundation/umi-bundle-defaults";
+import { createMetadataAccountV3 } from "@metaplex-foundation/mpl-token-metadata";
+import { publicKey as umiPublicKey, createSignerFromKeypair, signerIdentity } from "@metaplex-foundation/umi";
+
 
 function getPayer(connection: Connection): Keypair {
   // 方式 1. use local wallet
@@ -51,6 +56,38 @@ function getTokenAccount(connection: Connection, payer: Keypair, mint: PublicKey
   return tokenAccount;
 }
 
+
+async function updateMetadata(connection: Connection, mint: PublicKey, payer: Keypair)  {
+  const umi = createUmi(connection.rpcEndpoint);
+  const umiKeypair = umi.eddsa.createKeypairFromSecretKey(payer.secretKey);
+  const signer = createSignerFromKeypair(umi, umiKeypair);
+  umi.use(signerIdentity(signer));
+
+  try {
+    const tx = createMetadataAccountV3(umi, {
+      mint: umiPublicKey(mint.toBase58()),
+      mintAuthority: signer,
+      data: {
+        name: "老登",  // 代币名称
+        symbol: "OLD",            // 代币缩写,
+        uri: "https://open-ai-blog.oss-cn-nanjing.aliyuncs.com/img/202403180909475.jpg", 
+        sellerFeeBasisPoints: 0,
+        creators: null,
+        collection: null,
+        uses: null,
+      },
+      isMutable: true, // 允许以后修改元数据
+      collectionDetails: null,
+    });
+
+    const result = await tx.sendAndConfirm(umi);
+    console.log("✅ 元数据绑定成功！签名:", result.signature.toString());
+    console.log(`🔍 请前往查看: https://explorer.solana.com/address/${mint.toBase58()}?cluster=devnet`);
+  } catch (e) {
+    console.error("❌ 元数据绑定失败:", e);
+  }
+}
+
 async function main() {
   // 1. 连接到 Solana 的开发网 (Devnet)
   const connection = new Connection("https://api.devnet.solana.com", "confirmed");
@@ -69,11 +106,15 @@ async function main() {
   payer.publicKey, // 铸造权限人 (Mint Authority)
   100 * 10**6      // 数量 (如果你设置的 decimals 是 6，这就是 100 个)
   );
+
+  console.log("🚀 正在绑定元数据...");
+  updateMetadata(connection, mint, payer);
   // 获取代币账户的最新快照
   const tokenAccountInfo = await getAccount(
     connection,
-    tokenAccount.address // 记得吗？这是你的 ATA 地址
+    tokenAccount.address //这是你的 ATA 地址
   );
-  console.log("当前代币余额:", tokenAccountInfo.amount.toString());
+  console.log("当前代币余额:", tokenAccountInfo.amount.toString());  
 }
+
 main();

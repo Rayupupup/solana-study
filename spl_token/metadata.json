@@ -2,12 +2,12 @@
   "name": "老登币",
   "symbol": "OLD",
   "description": "不涨到让你们喊“爷青回”，老子直播吃翔。",
-  "image": "你的 Logo 图片的 URL 地址",
+  "image": "https://open-ai-blog.oss-cn-nanjing.aliyuncs.com/img/202403180909475.jpg",
   "attributes": [],
   "properties": {
     "files": [
       {
-        "uri": "你的 Logo 图片的 URL 地址",
+        "uri": "https://open-ai-blog.oss-cn-nanjing.aliyuncs.com/img/202403180909475.jpg",
         "type": "image/png"
       }
     ]
