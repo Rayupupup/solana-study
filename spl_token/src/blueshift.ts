@@ -54,29 +54,21 @@ async function main() {
 
     // Generate a new keypair for the mint account
     const mint = Keypair.generate();
-
     const mintRent = await getMinimumBalanceForRentExemptMint(connection);
-
-    // START HERE
     const createAccountParams = {
       // 谁掏钱
       fromPubkey: feePayer.publicKey, 
-      
       // 新账户的公钥
       newAccountPubkey: mint.publicKey, 
-      
       // 租金：可以使用 getMinimumBalanceForRentExemptMint 获取准确数值
       lamports: mintRent, 
-      
       // 空间：对于 Mint 账户，标准大小是 MINT_SIZE (82 字节)
       space: MINT_SIZE, 
-      
       // 权限转移：交给 Token 程序，这样它才能在这个账户里写代币信息
       programId: TOKEN_PROGRAM_ID, 
-  };
+   };
     // Create the mint account
     const createAccountIx = SystemProgram.createAccount(createAccountParams);
-
     // Initialize the mint account
     // Set decimals to 6, and the mint and freeze authorities to the fee payer (you).
     const initializeMintIx = createInitializeMint2Instruction(
