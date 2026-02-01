@@ -16,6 +16,16 @@ blueshift_anchor_escrow/node_modules/**
 blueshift_anchor_escrow/test-ledger
 blueshift_anchor_escrow/.yarn
 
+
+blueshift_anchor_vault/.anchor
+blueshift_anchor_vault/.DS_Store
+blueshift_anchor_vault/target
+blueshift_anchor_vault/target/**
+blueshift_anchor_vault/node_modules
+blueshift_anchor_vault/node_modules/**
+blueshift_anchor_vault/test-ledger
+blueshift_anchor_vault/.yarn
+
 blueshift_vault/.anchor
 blueshift_vault/.DS_Store
 blueshift_vault/target
